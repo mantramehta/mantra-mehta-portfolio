@@ -496,6 +496,29 @@ function Skills() {
   );
 }
 
+function UpNext() {
+  return (
+    <section aria-labelledby="next-title">
+      <Container className="pb-20 sm:pb-28">
+        <div className="grid gap-4 border-t border-rule pt-6 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <Kicker>Up next</Kicker>
+          </div>
+          <div className="lg:col-span-8">
+            <h2 id="next-title" className="font-display text-[22px] leading-tight">
+              VoiceGuard AI <span className="ml-2 text-[13px] font-sans text-ink-3">Planned · concept stage</span>
+            </h2>
+            <p className="mt-2 max-w-[38rem] text-[15.5px] leading-relaxed text-ink-2">
+              An intended exploration of voice-agent evaluation and conversational reliability. There is no code, demo or
+              result yet.
+            </p>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="on-night relative z-[1] bg-night text-night-fg">
@@ -538,6 +561,7 @@ export default function Home() {
       <ExperienceSection />
       <About />
       <Skills />
+      <UpNext />
       <Contact />
     </>
   );
