@@ -1,241 +1,369 @@
 import { Link } from "react-router-dom";
-import { education, experience, focusAreas, profile, skills } from "../data/profile";
-import { genomic, planned, secondaryProjects, staysphere } from "../data/projects";
-import { ButtonLink, Container, Eyebrow, Icon, Reveal, SectionHeading, StatusBadge, Tag } from "../components/ui";
+import { education, experience, profile, skills } from "../data/profile";
+import { agenttrace, genomic, otherWork, staysphere } from "../data/projects";
+import { ArrowLink, ButtonLink, Container, Icon, InlineList, Kicker, Reveal, SectionHeading } from "../components/ui";
+
+const INDEX = [
+  { n: "01", to: "/projects/agenttrace-ai", name: agenttrace.name, line: "Regression testing for tool-using AI agents" },
+  { n: "02", to: "/projects/staysphere", name: staysphere.name, line: "Marketplace with a validated AI travel concierge" },
+  { n: "03", to: "/projects/genomic-ml", name: genomic.name, line: "Where linear models fail on simulated SNP data" },
+];
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden" aria-labelledby="hero-title">
-      <div aria-hidden className="grid-lines absolute inset-0" />
-      <Container className="relative pt-20 pb-12 sm:pt-28 sm:pb-16">
-        <Reveal>
-          <div className="flex flex-wrap items-center gap-3 text-sm text-fg-muted">
-            <span className="font-medium text-fg">{profile.name}</span>
-            <span aria-hidden className="h-3 w-px bg-ink-600" />
-            <span>{profile.role}</span>
-            <span aria-hidden className="h-3 w-px bg-ink-600" />
-            <span>{profile.location}</span>
+    <section aria-labelledby="hero-title">
+      <Container className="pt-12 pb-20 sm:pt-20 lg:pt-24 lg:pb-28">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-8">
+            <Kicker>Software Engineer · Los Angeles</Kicker>
+            <h1
+              id="hero-title"
+              className="mt-7 font-display text-[2.45rem] leading-[1.06] sm:text-[3.3rem] lg:text-[3.85rem] lg:leading-[1.04]"
+            >
+              I build backend systems, full-stack products, and the tooling that shows whether AI features{" "}
+              <em className="text-bronze italic">actually&nbsp;work</em>.
+            </h1>
+            <p className="mt-8 max-w-[38rem] text-[17.5px] leading-relaxed text-ink-2 sm:text-[18.5px]">{profile.lede}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-5">
+              <ButtonLink href="/#work" variant="primary">
+                Selected work <Icon.ArrowDown width={15} height={15} />
+              </ButtonLink>
+              <div className="flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
+                <ArrowLink href={profile.github} external>
+                  GitHub
+                </ArrowLink>
+                <ArrowLink href={profile.linkedin} external>
+                  LinkedIn
+                </ArrowLink>
+                <ArrowLink href="/#contact">Contact</ArrowLink>
+              </div>
+            </div>
           </div>
-          <h1
-            id="hero-title"
-            className="mt-6 max-w-4xl font-display text-[2.6rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl xl:max-w-5xl xl:text-[5rem]"
-          >
-            Software Engineer building <span className="text-accent">reliable</span> AI-powered applications.
-          </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-fg-muted text-pretty sm:text-xl">{profile.summary}</p>
-          <p className="mt-3 max-w-xl text-[15px] text-fg-subtle">
-            Now at <span className="text-fg-muted">Treevah</span> · previously{" "}
-            <span className="text-fg-muted">Freshworks</span> · M.S. Computer Science
-          </p>
-          <div className="mt-9 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-            <ButtonLink href="/#work" variant="primary" className="col-span-2 sm:col-auto">
-              View work <Icon.Arrow width={16} height={16} />
-            </ButtonLink>
-            <ButtonLink href={profile.github} external>
-              <Icon.Github width={16} height={16} /> GitHub
-            </ButtonLink>
-            <ButtonLink href={profile.linkedin} external>
-              <Icon.Linkedin width={16} height={16} /> LinkedIn
-            </ButtonLink>
-          </div>
-        </Reveal>
-        <Reveal delay={150}>
-          <ul className="mt-16 flex flex-wrap gap-2" aria-label="Focus areas">
-            {focusAreas.map((f) => (
-              <li
-                key={f}
-                className="rounded-full border border-ink-700 bg-ink-900/70 px-3.5 py-1.5 text-sm text-fg-muted backdrop-blur"
-              >
-                {f}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+
+          <aside className="lg:col-span-4 lg:pt-2" aria-labelledby="index-title">
+            <div className="border-t border-ink pt-4">
+              <h2 id="index-title" className="text-[12px] font-medium tracking-[0.14em] text-ink-3 uppercase">
+                Featured work
+              </h2>
+              <ol className="mt-3">
+                {INDEX.map((p) => (
+                  <li key={p.n} className="border-b border-rule">
+                    <Link to={p.to} className="group grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-2 py-4">
+                      <span className="tnum text-[13px] text-ink-3">{p.n}</span>
+                      <span>
+                        <span className="block font-display text-[22px] leading-tight transition-colors group-hover:text-bronze">
+                          {p.name}
+                        </span>
+                        <span className="mt-1 block text-[14px] leading-snug text-ink-3">{p.line}</span>
+                      </span>
+                      <Icon.Arrow
+                        width={15}
+                        height={15}
+                        className="text-ink-3 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+              <dl className="mt-6 space-y-2.5 text-[14px]">
+                <div className="grid grid-cols-[5.5rem_1fr] gap-2">
+                  <dt className="text-ink-3">Now</dt>
+                  <dd>Software Engineer Intern, Treevah LLC</dd>
+                </div>
+                <div className="grid grid-cols-[5.5rem_1fr] gap-2">
+                  <dt className="text-ink-3">Before</dt>
+                  <dd>Software Engineer, Freshworks</dd>
+                </div>
+                <div className="grid grid-cols-[5.5rem_1fr] gap-2">
+                  <dt className="text-ink-3">Education</dt>
+                  <dd>M.S. Computer Science, 2025</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
       </Container>
     </section>
   );
 }
 
-function FeaturedWork() {
+function ProjectMeta({ n, label, right }: { n: string; label: string; right?: string }) {
   return (
-    <section id="work" className="py-20 sm:py-28" aria-labelledby="work-title">
-      <Container>
+    <div className="flex items-baseline justify-between gap-4 border-t border-rule pt-4 text-[13px] text-ink-3">
+      <p className="flex items-baseline gap-4">
+        <span className="tnum font-display text-[17px] text-bronze">{n}</span>
+        <span className="tracking-[0.08em] uppercase">{label}</span>
+      </p>
+      {right && <p className="hidden sm:block">{right}</p>}
+    </div>
+  );
+}
+
+function Facts({ items, cols = 2 }: { items: { value: string; label: string }[]; cols?: 2 | 4 }) {
+  return (
+    <dl className={`grid grid-cols-2 gap-x-6 ${cols === 4 ? "lg:grid-cols-4" : ""}`}>
+      {items.map((f) => (
+        <div key={f.label} className="border-t border-rule py-4">
+          <dt className="sr-only">{f.label}</dt>
+          <dd className="tnum font-display text-[30px] leading-none">{f.value}</dd>
+          <dd className="mt-2 text-[13.5px] leading-snug text-ink-3">{f.label}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function AgentTraceFeature() {
+  const p = agenttrace;
+  return (
+    <article aria-labelledby="p-agenttrace">
+      <ProjectMeta n="01" label="Applied AI · Evaluation infrastructure" right={`Flagship project · ${p.year}`} />
+      <div className="mt-8 grid gap-12 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-5">
+          <h3 id="p-agenttrace" className="font-display text-[2.6rem] leading-[1] sm:text-[3.4rem]">
+            {p.name}
+          </h3>
+          <p className="mt-5 font-display text-[21px] leading-snug text-ink-2 italic sm:text-[23px]">
+            {p.tagline}. {p.dek}
+          </p>
+          <p className="mt-6 text-[16.5px] leading-relaxed text-ink-2">
+            An agent can keep giving reasonable answers while its actions get worse: a refund it should not issue, a
+            skipped check, a wrong balance quoted to a customer. AgentTrace runs the agent against a test suite on a
+            fresh simulated backend, records every model, tool and retrieval call, and checks that evidence with code.
+            A GitHub Actions gate then compares a candidate run with an approved baseline, offline, and fails closed
+            when the evidence cannot support a decision.
+          </p>
+          <div className="mt-8">
+            <Facts items={p.facts} />
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <ButtonLink href={`/projects/${p.slug}`} variant="primary">
+              Read the case study <Icon.Arrow width={15} height={15} />
+            </ButtonLink>
+            <ArrowLink href={p.demo} external className="text-[15px]">
+              Live demo
+            </ArrowLink>
+            <ArrowLink href={p.repo} external className="text-[15px]">
+              Source
+            </ArrowLink>
+          </div>
+          <p className="mt-4 text-[13px] leading-relaxed text-ink-3">{p.demoNote}</p>
+        </div>
+
+        <figure className="lg:col-span-7">
+          <div className="relative">
+            <div className="bg-paper-2 p-3 sm:p-5 lg:mr-14">
+              <img
+                src={p.shots.overview.src}
+                alt={p.shots.overview.alt}
+                width={p.shots.overview.width}
+                height={p.shots.overview.height}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full border border-rule"
+              />
+            </div>
+            <div className="mt-4 ml-auto w-[78%] border border-rule bg-paper p-1.5 shadow-[0_30px_60px_-30px_rgb(27_26_23/0.45)] sm:w-[60%] lg:absolute lg:right-0 lg:-bottom-16 lg:mt-0 lg:w-[44%]">
+              <img
+                src={p.shots.trace.src}
+                alt={p.shots.trace.alt}
+                width={p.shots.trace.width}
+                height={p.shots.trace.height}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full"
+              />
+            </div>
+          </div>
+          <figcaption className="mt-4 max-w-[26rem] text-[13px] leading-relaxed text-ink-3 lg:mt-6 lg:max-w-[50%]">
+            <span className="text-ink-2">Fig. 1</span> The public demo’s Overview, with its two approved runs.{" "}
+            <span className="text-ink-2">Fig. 2</span> The trace inspector for the passing trial. Screenshots from the
+            live, read-only demo.
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+  );
+}
+
+function StaySphereFeature() {
+  const p = staysphere;
+  const mobile = p.shots[3];
+  return (
+    <article aria-labelledby="p-staysphere">
+      <ProjectMeta n="02" label="Full-stack · LLM integration" right="Live demo" />
+      <div className="mt-8 grid gap-12 lg:grid-cols-12 lg:gap-12">
+        <figure className="lg:order-1 lg:col-span-7 lg:col-start-6">
+          <div className="relative bg-[#e7dfd0] px-5 pt-6 pb-0 sm:px-10 sm:pt-10">
+            <img
+              src={p.cover.src}
+              alt={p.cover.alt}
+              width={p.cover.width}
+              height={p.cover.height}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-[80%] shadow-[0_24px_50px_-28px_rgb(27_26_23/0.5)]"
+            />
+            <img
+              src={mobile.src}
+              alt={mobile.alt}
+              width={mobile.width}
+              height={mobile.height}
+              loading="lazy"
+              decoding="async"
+              className="absolute right-5 bottom-6 h-auto w-[27%] border-[3px] border-ink shadow-[0_24px_50px_-24px_rgb(27_26_23/0.55)] sm:right-10 sm:bottom-10"
+            />
+          </div>
+          <figcaption className="mt-4 text-[13px] text-ink-3">
+            <span className="text-ink-2">Fig. 3</span> “A castle under $500 a night” returns real listings, each with the
+            reasons it matched, on desktop and mobile.
+          </figcaption>
+        </figure>
+
+        <div className="lg:order-0 lg:col-span-5">
+          <h3 id="p-staysphere" className="font-display text-[2.3rem] leading-[1] sm:text-[2.9rem]">
+            {p.name}
+          </h3>
+          <p className="mt-5 font-display text-[20px] leading-snug text-ink-2 italic sm:text-[22px]">{p.tagline}.</p>
+          <p className="mt-6 text-[16.5px] leading-relaxed text-ink-2">
+            Describe a stay in plain English and get real, ranked listings with a reason for each match. Gemini only
+            turns the request into validated, structured preferences; Express owns the MongoDB query and ranks results
+            deterministically, so a recommendation can never break the visitor’s budget or destination.
+          </p>
+          <div className="mt-8">
+            <Facts items={p.highlights.map((h) => ({ value: h.value, label: h.label }))} />
+            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-3">{p.evalNote}</p>
+          </div>
+          <InlineList items={p.stack.slice(0, 7)} className="mt-6" />
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <ButtonLink href={`/projects/${p.slug}`}>
+              Read the case study <Icon.Arrow width={15} height={15} />
+            </ButtonLink>
+            <ArrowLink href={p.demo} external className="text-[15px]">
+              Live demo
+            </ArrowLink>
+            <ArrowLink href={p.repo} external className="text-[15px]">
+              Source
+            </ArrowLink>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function GenomicFeature() {
+  const p = genomic;
+  const numbers = [
+    { value: "0.99", label: "4-way additive, 100 SNPs, all three models" },
+    { value: "0.69", label: "2-way epistatic, 100 SNPs, XGBoost" },
+    { value: "0.49", label: "2-way epistatic, 100 SNPs, Logistic Regression" },
+  ];
+  return (
+    <article aria-labelledby="p-genomic">
+      <ProjectMeta n="03" label="Machine learning research" right={p.context} />
+      <div className="mt-8 grid gap-10 md:grid-cols-12 lg:gap-12">
+        <div className="md:col-span-12 lg:col-span-5">
+          <h3 id="p-genomic" className="font-display text-[2.1rem] leading-[1.02] sm:text-[2.5rem]">
+            {p.name}
+          </h3>
+          <p className="mt-4 font-display text-[19px] leading-snug text-ink-2 italic sm:text-[21px]">{p.tagline}.</p>
+          <p className="mt-5 text-[16.5px] leading-relaxed text-ink-2">
+            A reproducible scikit-learn pipeline comparing Logistic Regression, Random Forest and XGBoost across four
+            simulated genetic architectures, at 100 SNPs and at 10,000 SNPs with missing values, with feature selection
+            fitted inside every cross-validation fold.
+          </p>
+          <InlineList items={p.stack} className="mt-6" />
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <ButtonLink href={`/projects/${p.slug}`}>
+              Read the case study <Icon.Arrow width={15} height={15} />
+            </ButtonLink>
+            <ArrowLink href={p.repo} external className="text-[15px]">
+              Source
+            </ArrowLink>
+            <ArrowLink href={p.report} external className="text-[15px]">
+              Final report (PDF)
+            </ArrowLink>
+          </div>
+        </div>
+        <figure className="md:col-span-6 lg:col-span-4">
+          <div className="border border-rule bg-white p-4">
+            <img
+              src={p.cover.src}
+              alt={p.cover.alt}
+              width={p.cover.width}
+              height={p.cover.height}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full"
+            />
+          </div>
+          <figcaption className="mt-3 text-[13px] text-ink-3">
+            <span className="text-ink-2">Fig. 4</span> {p.cover.caption}
+          </figcaption>
+        </figure>
+        <div className="md:col-span-6 lg:col-span-3">
+          <p className="text-[12px] font-medium tracking-[0.14em] text-ink-3 uppercase">Test ROC-AUC, held-out data</p>
+          <dl className="mt-3">
+            {numbers.map((n) => (
+              <div key={n.label} className="border-t border-rule py-4">
+                <dt className="sr-only">{n.label}</dt>
+                <dd className="tnum font-display text-[34px] leading-none">{n.value}</dd>
+                <dd className="mt-2 text-[13.5px] leading-snug text-ink-3">{n.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function OtherWork() {
+  return (
+    <div className="mt-24">
+      <h3 className="text-[12px] font-medium tracking-[0.14em] text-ink-3 uppercase">Also</h3>
+      <ul className="mt-3 border-b border-rule">
+        {otherWork.map((w) => (
+          <li key={w.name} className="grid gap-2 border-t border-rule py-5 md:grid-cols-12 md:gap-8">
+            <p className="font-display text-[21px] leading-tight md:col-span-4">{w.name}</p>
+            <p className="text-[15px] leading-relaxed text-ink-2 md:col-span-6">{w.description}</p>
+            <div className="flex items-baseline justify-between gap-4 text-[14px] md:col-span-2 md:flex-col md:items-end md:justify-start md:gap-1">
+              <span className="text-ink-3">{w.meta}</span>
+              {w.repo && (
+                <ArrowLink href={w.repo} external>
+                  Source
+                </ArrowLink>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Work() {
+  return (
+    <section id="work" aria-labelledby="work-title">
+      <Container className="pt-8 pb-20 sm:pt-12 sm:pb-28">
         <SectionHeading
           id="work-title"
-          eyebrow="Selected work"
-          title="Featured projects"
-          intro="Two projects with public code, real screenshots, and results you can check in the repositories."
+          kicker="Selected work"
+          title="Three projects, each with public code and the evidence behind its claims."
         />
-
-        <div className="space-y-8">
-          {/* StaySphere */}
+        <div className="space-y-28 sm:space-y-36">
           <Reveal>
-            <article className="group grid overflow-hidden rounded-3xl border border-ink-700 bg-ink-900 lg:grid-cols-[1.05fr_1fr]">
-              <div className="flex flex-col p-7 sm:p-10">
-                <div className="flex flex-wrap items-center gap-3">
-                  <Eyebrow>01 · Full-stack + LLM</Eyebrow>
-                  <StatusBadge kind="live" />
-                </div>
-                <h3 className="mt-4 font-display text-3xl font-semibold tracking-tight">{staysphere.name}</h3>
-                <p className="mt-2 text-fg-muted">{staysphere.tagline}</p>
-                <p className="mt-5 leading-relaxed text-fg-muted">
-                  Gemini turns a plain-English request into validated, structured preferences. Express owns the
-                  MongoDB query and ranks results deterministically, so every recommendation is a real listing
-                  that respects the user’s budget and destination.
-                </p>
-                <dl className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink-700 bg-ink-700 sm:grid-cols-4">
-                  {staysphere.highlights.map((h) => (
-                    <div key={h.label} className="bg-ink-900 p-3.5">
-                      <dt className="text-[11px] leading-snug text-fg-subtle">{h.label}</dt>
-                      <dd className="mt-1 font-display text-2xl font-semibold">{h.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-2 text-[11.5px] text-fg-subtle">{staysphere.evalNote}</p>
-                <div className="mt-6 flex flex-wrap gap-1.5">
-                  {staysphere.stack.slice(0, 8).map((s) => (
-                    <Tag key={s}>{s}</Tag>
-                  ))}
-                </div>
-                <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                  <Link
-                    to="/projects/staysphere"
-                    className="inline-flex items-center gap-2 rounded-full bg-accent px-4.5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-[#f7c97f]"
-                  >
-                    Read case study <Icon.Arrow width={16} height={16} />
-                  </Link>
-                  <ButtonLink href={staysphere.demo} external>
-                    Live demo <Icon.External width={15} height={15} />
-                  </ButtonLink>
-                  <ButtonLink href={staysphere.repo} external>
-                    <Icon.Github width={15} height={15} /> Code
-                  </ButtonLink>
-                </div>
-              </div>
-              <Link
-                to="/projects/staysphere"
-                tabIndex={-1}
-                aria-hidden
-                className="relative hidden min-h-[22rem] overflow-hidden border-l border-ink-700 bg-[#f6f3ef] lg:block"
-              >
-                <img
-                  src={staysphere.cover.src}
-                  alt=""
-                  width={staysphere.cover.width}
-                  height={staysphere.cover.height}
-                  className="absolute top-8 left-8 w-[115%] max-w-none rounded-xl shadow-2xl shadow-black/30 transition-transform duration-700 group-hover:-translate-y-1.5"
-                />
-              </Link>
-              <img
-                src={staysphere.cover.src}
-                alt={staysphere.cover.alt}
-                width={staysphere.cover.width}
-                height={staysphere.cover.height}
-                loading="lazy"
-                className="w-full border-t border-ink-700 lg:hidden"
-              />
-            </article>
+            <AgentTraceFeature />
           </Reveal>
-
-          {/* Genomic ML */}
           <Reveal>
-            <article className="group grid overflow-hidden rounded-3xl border border-ink-700 bg-ink-900 lg:grid-cols-[1fr_1.05fr]">
-              <Link
-                to="/projects/genomic-ml"
-                tabIndex={-1}
-                aria-hidden
-                className="relative hidden items-center justify-center border-r border-ink-700 bg-white p-8 lg:flex"
-              >
-                <img
-                  src={genomic.cover.src}
-                  alt=""
-                  width={genomic.cover.width}
-                  height={genomic.cover.height}
-                  loading="lazy"
-                  className="max-h-[26rem] w-auto transition-transform duration-700 group-hover:scale-[1.02]"
-                />
-              </Link>
-              <div className="flex flex-col p-7 sm:p-10">
-                <Eyebrow>02 · Applied machine learning</Eyebrow>
-                <h3 className="mt-4 font-display text-3xl font-semibold tracking-tight">{genomic.name}</h3>
-                <p className="mt-2 text-fg-muted">{genomic.tagline}</p>
-                <p className="mt-1 text-sm text-fg-subtle">{genomic.context}</p>
-                <p className="mt-5 leading-relaxed text-fg-muted">
-                  Benchmarked Logistic Regression, Random Forest, and XGBoost across four simulated genetic
-                  architectures at 100 and 10,000 SNPs, with leakage-safe Mutual Information feature selection
-                  inside the cross-validation pipeline.
-                </p>
-                <dl className="mt-7 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-ink-700 bg-ink-700">
-                  <div className="bg-ink-900 p-3.5">
-                    <dt className="text-[11px] leading-snug text-fg-subtle">Additive, 100 SNPs (all models)</dt>
-                    <dd className="mt-1 font-display text-2xl font-semibold">0.99</dd>
-                  </div>
-                  <div className="bg-ink-900 p-3.5">
-                    <dt className="text-[11px] leading-snug text-fg-subtle">Epistatic, XGBoost</dt>
-                    <dd className="mt-1 font-display text-2xl font-semibold">0.69</dd>
-                  </div>
-                  <div className="bg-ink-900 p-3.5">
-                    <dt className="text-[11px] leading-snug text-fg-subtle">Epistatic, LogReg</dt>
-                    <dd className="mt-1 font-display text-2xl font-semibold">0.49</dd>
-                  </div>
-                </dl>
-                <p className="mt-2 text-[11.5px] text-fg-subtle">Test ROC-AUC on held-out data.</p>
-                <div className="mt-6 flex flex-wrap gap-1.5">
-                  {genomic.stack.map((s) => (
-                    <Tag key={s}>{s}</Tag>
-                  ))}
-                </div>
-                <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                  <Link
-                    to="/projects/genomic-ml"
-                    className="inline-flex items-center gap-2 rounded-full bg-accent px-4.5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-[#f7c97f]"
-                  >
-                    Read case study <Icon.Arrow width={16} height={16} />
-                  </Link>
-                  <ButtonLink href={genomic.repo} external>
-                    <Icon.Github width={15} height={15} /> Code
-                  </ButtonLink>
-                  <ButtonLink href={genomic.report} external>
-                    Final report <Icon.External width={15} height={15} />
-                  </ButtonLink>
-                </div>
-              </div>
-              <div className="border-t border-ink-700 bg-white p-6 lg:hidden">
-                <img
-                  src={genomic.cover.src}
-                  alt={genomic.cover.alt}
-                  width={genomic.cover.width}
-                  height={genomic.cover.height}
-                  loading="lazy"
-                  className="mx-auto max-h-80 w-auto"
-                />
-              </div>
-            </article>
+            <StaySphereFeature />
           </Reveal>
-
-          {/* Secondary */}
-          {secondaryProjects.map((p) => (
-            <Reveal key={p.name}>
-              <article className="flex flex-col gap-5 rounded-2xl border border-ink-800 bg-ink-900/50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-                <div className="max-w-3xl">
-                  <p className="font-mono text-[11px] tracking-[0.2em] text-fg-subtle uppercase">Also on GitHub</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold">{p.name}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">{p.description}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {p.stack.map((s) => (
-                      <Tag key={s}>{s}</Tag>
-                    ))}
-                  </div>
-                </div>
-                <div className="shrink-0">
-                  <ButtonLink href={p.repo} external>
-                    <Icon.Github width={15} height={15} /> View code
-                  </ButtonLink>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+          <Reveal>
+            <GenomicFeature />
+          </Reveal>
         </div>
+        <OtherWork />
       </Container>
     </section>
   );
@@ -243,47 +371,58 @@ function FeaturedWork() {
 
 function ExperienceSection() {
   return (
-    <section id="experience" className="border-t border-ink-800 py-20 sm:py-28" aria-labelledby="exp-title">
-      <Container>
+    <section id="experience" aria-labelledby="exp-title">
+      <Container className="py-20 sm:py-28">
         <SectionHeading
           id="exp-title"
-          eyebrow="Experience"
-          title="Production backend, search, and AI integrations"
-          intro="From search and recommendation services to AI-powered document workflows in a SaaS product."
+          kicker="Experience"
+          title="Production backend and full-stack work."
+          intro="Python services and Elasticsearch-based search at Freshworks; SaaS features and an Azure OpenAI document workflow at Treevah."
         />
-        <ol className="relative space-y-6">
-          {experience.map((job, i) => (
-            <li key={job.company}>
-              <Reveal delay={i * 80}>
-                <article className="grid gap-6 rounded-2xl border border-ink-700 bg-ink-900 p-6 sm:p-8 lg:grid-cols-[15rem_1fr] lg:gap-10">
-                  <header>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h3 className="font-display text-2xl font-semibold tracking-tight">{job.company}</h3>
-                      {job.current && <StatusBadge kind="current" />}
-                    </div>
-                    <p className="mt-1.5 text-fg">{job.role}</p>
-                    <p className="mt-3 font-mono text-[12px] text-fg-subtle">{job.period}</p>
-                    <p className="font-mono text-[12px] text-fg-subtle">{job.location}</p>
-                  </header>
-                  <div>
-                    <ul className="space-y-3.5">
-                      {job.bullets.map((b) => (
-                        <li key={b} className="flex gap-3 leading-relaxed text-fg-muted">
-                          <span aria-hidden className="mt-[0.6rem] size-1.5 shrink-0 rounded-full bg-accent/80" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-6 flex flex-wrap gap-1.5">
-                      {job.stack.map((s) => (
-                        <Tag key={s}>{s}</Tag>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
+        <ol>
+          {experience.map((job) => (
+            <li key={job.company} className="grid gap-6 border-t border-rule py-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-4">
+                <h3 className="font-display text-[28px] leading-tight">{job.company}</h3>
+                <p className="mt-1 text-[15.5px]">{job.role}</p>
+                <p className="tnum mt-3 text-[14px] text-ink-3">
+                  {job.period}
+                  {job.current && <span className="ml-2 text-bronze">· Current</span>}
+                </p>
+                <p className="text-[14px] text-ink-3">{job.location}</p>
+              </div>
+              <div className="lg:col-span-8">
+                <ul className="space-y-3.5">
+                  {job.bullets.map((b) => (
+                    <li key={b} className="grid grid-cols-[1.25rem_1fr] text-[16px] leading-relaxed text-ink-2">
+                      <span aria-hidden className="text-rule-strong">
+                        –
+                      </span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <InlineList items={job.stack} className="mt-6" />
+              </div>
             </li>
           ))}
+          <li className="grid gap-6 border-t border-b border-rule py-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <p className="text-[12px] font-medium tracking-[0.14em] text-ink-3 uppercase">Education</p>
+            </div>
+            <div className="flex flex-col justify-between gap-3 sm:flex-row lg:col-span-8">
+              <div>
+                <h3 className="font-display text-[24px] leading-tight">{education.degree}</h3>
+                <p className="mt-1 text-[15.5px] text-ink-2">
+                  {education.school}, {education.place}
+                </p>
+              </div>
+              <div className="tnum text-[14px] text-ink-3 sm:text-right">
+                <p>{education.period}</p>
+                <p>GPA {education.gpa}</p>
+              </div>
+            </div>
+          </li>
         </ol>
       </Container>
     </section>
@@ -291,72 +430,35 @@ function ExperienceSection() {
 }
 
 function About() {
+  const [first, ...rest] = profile.about;
   return (
-    <section id="about" className="border-t border-ink-800 py-20 sm:py-28" aria-labelledby="about-title">
-      <Container>
-        <div className="grid items-start gap-10 md:grid-cols-[15rem_1fr] md:gap-12 lg:grid-cols-[18rem_1fr] lg:gap-16">
-          <Reveal>
-            <div className="mx-auto w-full max-w-[15rem] md:max-w-none">
-              <img
-                src={profile.photo.src}
-                alt={`Portrait of ${profile.name}`}
-                width={profile.photo.width}
-                height={profile.photo.height}
-                decoding="async"
-                className="aspect-square w-full rounded-2xl border border-ink-700 object-cover"
-              />
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <Eyebrow>About</Eyebrow>
-            <h2 id="about-title" className="mt-3 font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+    <section id="about" aria-labelledby="about-title" className="bg-paper-2">
+      <Container className="py-20 sm:py-28">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
+          <figure className="mx-auto w-full max-w-[22rem] lg:col-span-4 lg:mx-0 lg:max-w-none">
+            <img
+              src={profile.photo.src}
+              alt={`Portrait of ${profile.name}`}
+              width={profile.photo.width}
+              height={profile.photo.height}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/5] h-auto w-full object-cover object-[50%_30%] grayscale-[0.35]"
+            />
+            <figcaption className="mt-3 text-[13px] text-ink-3">{profile.name}</figcaption>
+          </figure>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <Kicker>About</Kicker>
+            <h2 id="about-title" className="mt-6 font-display text-[2.4rem] leading-[1.05] sm:text-[3rem]">
               Hi, I’m Mantra.
             </h2>
-            <div className="mt-5 max-w-2xl space-y-4 text-[17px] leading-relaxed text-fg-muted text-pretty">
-              {profile.about.map((p) => (
-                <p key={p}>{p}</p>
+            <p className="mt-7 font-display text-[22px] leading-[1.45] text-ink sm:text-[24px]">{first}</p>
+            <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-ink-2">
+              {rest.map((t) => (
+                <p key={t}>{t}</p>
               ))}
             </div>
-            <div className="mt-8 flex max-w-2xl flex-col justify-between gap-3 rounded-2xl border border-ink-700 bg-ink-900 p-5 sm:flex-row sm:items-center sm:p-6">
-              <div>
-                <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Education</p>
-                <p className="mt-2 font-display text-lg font-semibold">{education.degree}</p>
-                <p className="text-[15px] text-fg-muted">
-                  {education.school}, {education.place}
-                </p>
-              </div>
-              <div className="shrink-0 font-mono text-[12px] whitespace-nowrap text-fg-subtle sm:text-right">
-                <p>{education.period}</p>
-                <p>GPA {education.gpa}</p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function Building() {
-  return (
-    <section id="building" className="border-t border-ink-800 py-20 sm:py-28" aria-labelledby="building-title">
-      <Container>
-        <SectionHeading
-          id="building-title"
-          eyebrow="Currently building"
-          title="Next: evaluation tooling for AI agents"
-          intro="Upcoming projects. Both are planned, with no public code or results yet."
-        />
-        <div className="grid gap-4 sm:grid-cols-2">
-          {planned.map((p, i) => (
-            <Reveal key={p.name} delay={i * 80}>
-              <article className="h-full rounded-2xl border border-dashed border-ink-600 bg-ink-900/40 p-6 sm:p-7">
-                <StatusBadge kind="planned" />
-                <h3 className="mt-4 font-display text-xl font-semibold">{p.name}</h3>
-                <p className="mt-1.5 text-fg-muted">{p.subtitle}</p>
-              </article>
-            </Reveal>
-          ))}
+          </div>
         </div>
       </Container>
     </section>
@@ -365,23 +467,30 @@ function Building() {
 
 function Skills() {
   return (
-    <section id="skills" className="border-t border-ink-800 py-20 sm:py-28" aria-labelledby="skills-title">
-      <Container>
-        <SectionHeading id="skills-title" eyebrow="Toolkit" title="Skills used in production and projects" />
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-ink-700 bg-ink-700 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((g) => (
-            <div key={g.group} className="bg-ink-900 p-6">
-              <h3 className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">{g.group}</h3>
-              <ul className="mt-4 flex flex-wrap gap-1.5">
-                {g.items.map((s) => (
-                  <li key={s} className="rounded-md bg-ink-850 px-2.5 py-1 text-[13px] text-fg-muted">
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+    <section id="skills" aria-labelledby="skills-title">
+      <Container className="py-20 sm:py-28">
+        <SectionHeading id="skills-title" kicker="Toolkit" title="What I work with, and where I’ve used it." />
+        <table className="w-full text-left">
+          <caption className="sr-only">Skills by area, with the projects and roles where they were used</caption>
+          <thead className="sr-only">
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">Tools</th>
+              <th scope="col">Used in</th>
+            </tr>
+          </thead>
+          <tbody>
+            {skills.map((s) => (
+              <tr key={s.area} className="grid gap-1 border-t border-rule py-5 last:border-b md:grid-cols-12 md:gap-8">
+                <th scope="row" className="font-display text-[20px] font-normal md:col-span-3">
+                  {s.area}
+                </th>
+                <td className="text-[15.5px] leading-relaxed text-ink-2 md:col-span-6">{s.tools}</td>
+                <td className="text-[14px] leading-relaxed text-ink-3 md:col-span-3">{s.usedIn}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </Container>
     </section>
   );
@@ -389,35 +498,33 @@ function Skills() {
 
 function Contact() {
   return (
-    <section id="contact" className="border-t border-ink-800 py-20 sm:py-28" aria-labelledby="contact-title">
-      <Container>
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-ink-700 bg-ink-900 p-8 sm:p-14">
-            <div
-              aria-hidden
-              className="absolute -top-32 -right-32 size-80 rounded-full bg-accent/10 blur-3xl"
-            />
-            <Eyebrow>Contact</Eyebrow>
-            <h2 id="contact-title" className="mt-3 max-w-2xl font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-              Building something with AI that has to work reliably?
+    <section id="contact" aria-labelledby="contact-title" className="on-night relative z-[1] bg-night text-night-fg">
+      <Container className="py-24 sm:py-32">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Kicker night>Contact</Kicker>
+          </div>
+          <div className="lg:col-span-8">
+            <h2 id="contact-title" className="font-display text-[2.2rem] leading-[1.1] sm:text-[3rem]">
+              If you’re hiring for backend, <span className="whitespace-nowrap">full-stack</span> or applied AI engineering, I’d like to hear from you.
             </h2>
-            <p className="mt-5 max-w-xl text-lg text-fg-muted">
-              I’m always glad to talk about backend, full-stack, and AI product engineering. Email is the
-              fastest way to reach me.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href={`mailto:${profile.email}`} variant="primary">
-                <Icon.Mail width={16} height={16} /> {profile.email}
+            <a
+              href={`mailto:${profile.email}`}
+              className="mt-10 inline-block font-display text-[1.45rem] break-all text-night-fg underline decoration-night-rule decoration-1 underline-offset-[0.2em] transition-colors hover:decoration-brass sm:text-[2rem]"
+            >
+              {profile.email}
+            </a>
+            <p className="mt-4 text-[15.5px] text-night-muted">Email is the fastest way to reach me. I’m based in Los Angeles.</p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <ButtonLink href={profile.linkedin} external variant="night">
+                <Icon.Linkedin width={15} height={15} /> LinkedIn
               </ButtonLink>
-              <ButtonLink href={profile.linkedin} external>
-                <Icon.Linkedin width={16} height={16} /> LinkedIn
-              </ButtonLink>
-              <ButtonLink href={profile.github} external>
-                <Icon.Github width={16} height={16} /> GitHub
+              <ButtonLink href={profile.github} external variant="night">
+                <Icon.Github width={15} height={15} /> GitHub
               </ButtonLink>
             </div>
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );
@@ -427,10 +534,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <FeaturedWork />
-      <About />
+      <Work />
       <ExperienceSection />
-      <Building />
+      <About />
       <Skills />
       <Contact />
     </>

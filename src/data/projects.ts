@@ -1,8 +1,83 @@
-// Every fact here was verified against the public repositories (Nov 2026).
-// StaySphere: github.com/mantramehta/StaySphere (README, package.json, utils/, routes/, tests/)
-// Genomic ML: github.com/mantramehta/CSC590_FinalProject_MantraMehta (Code/, Results_CSV/)
+// Every fact here was verified against the public repositories.
+// AgentTrace: github.com/mantramehta/agenttrace-ai at 17072f4 (README, docs/architecture.md,
+//   docs/public-demo.md, docs/ci-gate.md), Dec 17 2026. Screenshots from docs/assets/.
+// StaySphere: github.com/mantramehta/StaySphere (README, package.json, utils/, routes/, tests/), Nov 2026.
+// Genomic ML: github.com/mantramehta/CSC590_FinalProject_MantraMehta (Code/, Results_CSV/), Nov 2026.
 
 export type Shot = { src: string; alt: string; caption: string; width: number; height: number };
+
+const AT_REPO = "https://github.com/mantramehta/agenttrace-ai";
+const AT_DEMO = "https://agenttrace-ai.onrender.com";
+export const AT_BASELINE = "run-20261214t120914z-38028e82";
+export const AT_CANDIDATE = "run-20261217t025934z-a510c6f8";
+
+export const agenttrace = {
+  slug: "agenttrace-ai",
+  name: "AgentTrace AI",
+  tagline: "Regression testing for tool-using AI agents",
+  dek: "It judges what an agent did to backend state, not only what it said.",
+  year: "2026",
+  repo: AT_REPO,
+  demo: AT_DEMO,
+  comparison: `${AT_DEMO}/comparisons?baseline=${AT_BASELINE}&candidate=${AT_CANDIDATE}`,
+  candidateRun: `${AT_DEMO}/runs/${AT_CANDIDATE}`,
+  pr: `${AT_REPO}/pull/2`,
+  workflowRun: `${AT_REPO}/actions/runs/49964918795`,
+  docs: {
+    architecture: `${AT_REPO}/blob/main/docs/architecture.md`,
+    ciGate: `${AT_REPO}/blob/main/docs/ci-gate.md`,
+    publicDemo: `${AT_REPO}/blob/main/docs/public-demo.md`,
+    progress: `${AT_REPO}/blob/main/docs/progress.md`,
+  },
+  demoNote:
+    "The demo is read-only and uses fictional data. It runs on a free Render instance, so the first load after a quiet period is slow.",
+  stack: [
+    "Python 3.12",
+    "Pydantic",
+    "Anthropic SDK",
+    "Voyage AI embeddings",
+    "NumPy",
+    "PostgreSQL",
+    "SQLAlchemy",
+    "Alembic",
+    "FastAPI",
+    "React 19",
+    "TypeScript",
+    "GitHub Actions",
+    "Docker",
+    "Render",
+    "Neon",
+  ],
+  facts: [
+    { value: "22", label: "deterministic check types that read the backend ledger and the recorded tool calls" },
+    { value: "14/14", label: "deterministic checks passed in both public demo runs, 3 of them critical" },
+    { value: "Exit 2", label: "the CI gate’s verdict on draft PR #2: INCONCLUSIVE, so the job failed closed" },
+    { value: "0", label: "provider calls made by CI, the API or the public demo" },
+  ],
+  shots: {
+    overview: {
+      src: "/projects/agenttrace/overview.webp",
+      alt: "AgentTrace Overview page in the public demo: a read-only banner, four explore cards, and demo evidence listing one INCONCLUSIVE run and one PASS run, each with 14 of 14 deterministic checks passed.",
+      caption: "Overview of the public demo, showing both approved runs.",
+      width: 1440,
+      height: 1000,
+    },
+    trace: {
+      src: "/projects/agenttrace/trace-inspector.webp",
+      alt: "AgentTrace trace inspector for the PASS trial: an agent.run span of 4.36 seconds containing three model calls, a search_policies tool call with a nested retrieval span, get_order and request_refund.",
+      caption: "Trace inspector, PASS trial. Inputs and outputs stay hidden until revealed.",
+      width: 1112,
+      height: 1020,
+    },
+    comparison: {
+      src: "/projects/agenttrace/comparison.webp",
+      alt: "AgentTrace comparison page: baseline run marked PASS, candidate run marked INCONCLUSIVE, a caveat that observed differences are not statistical proof, and a summary reading no observed regression in 1 case.",
+      caption: "Comparison of baseline (PASS) and candidate (INCONCLUSIVE).",
+      width: 1440,
+      height: 1150,
+    },
+  } satisfies Record<string, Shot>,
+};
 
 export const staysphere = {
   slug: "staysphere",
@@ -239,23 +314,12 @@ export const genomic = {
   ],
 };
 
-export const secondaryProjects = [
+export const otherWork: { name: string; description: string; meta: string; repo?: string }[] = [
   {
     name: "LL(1) Calculator Parser",
     description:
-      "Table-driven LL(1) predictive parser in C with a hand-written scanner, a 10×12 parse table covering 19 productions, an explicit stack-machine driver, and line-accurate lexical and syntax errors.",
-    stack: ["C", "Compilers", "FIRST/FOLLOW sets"],
+      "Table-driven predictive parser in C: a hand-written scanner, a 10×12 parse table covering 19 productions, an explicit stack-machine driver, and line-accurate lexical and syntax errors.",
+    meta: "C · Compilers",
     repo: "https://github.com/mantramehta/ll1-calculator-parser",
-  },
-];
-
-export const planned = [
-  {
-    name: "VoiceGuard AI",
-    subtitle: "Voice Agent Evaluation Platform",
-  },
-  {
-    name: "AgentTrace AI",
-    subtitle: "Agentic and RAG Evaluation Platform",
   },
 ];

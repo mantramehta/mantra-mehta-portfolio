@@ -1,68 +1,100 @@
 @import "tailwindcss";
 
+/*
+  Visual system
+  Paper (warm ivory), ink (warm black), stone (panels and rules) and one muted
+  bronze accent. Newsreader for display and editorial voice, Instrument Sans for
+  interface and body text, IBM Plex Mono only for technical identifiers.
+  Text contrast on paper: ink 15.3:1, ink-2 9.0:1, ink-3 5.7:1, bronze 5.4:1.
+*/
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-ink-950: #0c0d12;
-  --color-ink-900: #12141a;
-  --color-ink-850: #171a22;
-  --color-ink-800: #1d212b;
-  --color-ink-700: #2a2f3c;
-  --color-ink-600: #3b4150;
-
-  --color-fg: #eceae4;
-  --color-fg-muted: #b4b2aa;
-  --color-fg-subtle: #8a8b90;
-
-  --color-accent: #f2b55c;
-  --color-accent-soft: #f2b55c1f;
-  --color-sky: #8fb8ff;
+  --color-paper: #f4f0e8;
+  --color-paper-2: #ece6da;
+  --color-paper-3: #e2dbcc;
+  --color-rule: #d8d0bf;
+  --color-rule-strong: #b8ae9a;
+  --color-ink: #1b1a17;
+  --color-ink-2: #45413a;
+  --color-ink-3: #635d52;
+  --color-bronze: #7a5a2e;
+  --color-brass: #a9874f;
+  --color-night: #171614;
+  --color-night-2: #23211d;
+  --color-night-rule: #3a3731;
+  --color-night-fg: #efe9dd;
+  --color-night-muted: #b9b1a2;
+  --color-pass: #2f6b45;
+  --color-warn: #86590f;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-ink-950 font-sans text-fg antialiased;
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 16px;
     text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01" on;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   ::selection {
-    background: #f2b55c55;
-    color: #fff;
+    background: #a9874f55;
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-bronze);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 2px;
+  }
+  .on-night :focus-visible {
+    outline-color: var(--color-brass);
   }
 }
 
-/* Soft grain + glow behind the page; purely decorative. */
-.page-backdrop {
-  background:
-    radial-gradient(60rem 40rem at 85% -10%, #f2b55c14, transparent 60%),
-    radial-gradient(50rem 36rem at -10% 10%, #8fb8ff12, transparent 60%);
+@utility font-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: -0.012em;
 }
 
-.grid-lines {
-  background-image:
-    linear-gradient(to right, #ffffff08 1px, transparent 1px),
-    linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+@utility tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Underlined text link with a quiet hover. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  transition: text-decoration-color 0.2s;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -78,9 +110,14 @@
     transform: none;
     transition: none;
   }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 dialog::backdrop {
-  background: rgb(5 6 9 / 0.85);
-  backdrop-filter: blur(4px);
+  background: rgb(23 22 20 / 0.82);
 }

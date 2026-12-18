@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode, type SVGProps } from "react";
+import { Link } from "react-router-dom";
 
 type IconProps = SVGProps<SVGSVGElement>;
 const base = {
-  width: 18,
-  height: 18,
+  width: 16,
+  height: 16,
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.8,
+  strokeWidth: 1.6,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
   "aria-hidden": true,
@@ -24,15 +25,14 @@ export const Icon = {
       <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
     </svg>
   ),
-  Mail: (p: IconProps) => (
-    <svg {...base} {...p}>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3 7 9 6 9-6" />
-    </svg>
-  ),
   Arrow: (p: IconProps) => (
     <svg {...base} {...p}>
       <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  ),
+  ArrowDown: (p: IconProps) => (
+    <svg {...base} {...p}>
+      <path d="M12 5v14M6 13l6 6 6-6" />
     </svg>
   ),
   ArrowLeft: (p: IconProps) => (
@@ -42,17 +42,7 @@ export const Icon = {
   ),
   External: (p: IconProps) => (
     <svg {...base} {...p}>
-      <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-    </svg>
-  ),
-  Download: (p: IconProps) => (
-    <svg {...base} {...p}>
-      <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-    </svg>
-  ),
-  Check: (p: IconProps) => (
-    <svg {...base} {...p}>
-      <path d="m5 12 5 5 9-10" />
+      <path d="M8 6h10v10M18 6 6 18" />
     </svg>
   ),
   Close: (p: IconProps) => (
@@ -68,101 +58,157 @@ export const Icon = {
 };
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[78rem] px-5 sm:px-8 lg:px-10 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-12 ${className}`}>{children}</div>;
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
+/** Small uppercase label with a short brass rule. Used sparingly, above section titles. */
+export function Kicker({ children, className = "", night }: { children: ReactNode; className?: string; night?: boolean }) {
   return (
-    <p className="font-mono text-[11px] font-medium tracking-[0.22em] text-accent uppercase">{children}</p>
+    <p
+      className={`flex items-center gap-3 text-[12px] font-medium tracking-[0.14em] uppercase ${night ? "text-night-muted" : "text-ink-3"} ${className}`}
+    >
+      <span aria-hidden className="h-px w-6 bg-brass" />
+      {children}
+    </p>
   );
 }
 
 export function SectionHeading({
-  eyebrow,
+  kicker,
   title,
   intro,
   id,
+  aside,
 }: {
-  eyebrow: string;
-  title: string;
+  kicker: string;
+  title: ReactNode;
   intro?: ReactNode;
   id?: string;
+  aside?: ReactNode;
 }) {
   return (
-    <div className="mb-10 max-w-2xl sm:mb-12">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 id={id} className="mt-3 font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-        {title}
-      </h2>
-      {intro && <p className="mt-4 leading-relaxed text-fg-muted text-pretty">{intro}</p>}
+    <div className="mb-12 grid gap-6 border-t border-ink pt-6 sm:mb-16 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-4">
+        <Kicker>{kicker}</Kicker>
+      </div>
+      <div className="lg:col-span-8">
+        <h2 id={id} className="font-display text-[2rem] leading-[1.1] sm:text-[2.6rem]">
+          {title}
+        </h2>
+        {intro && <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink-2">{intro}</p>}
+        {aside}
+      </div>
     </div>
   );
 }
 
-export function Tag({ children }: { children: ReactNode }) {
+/** Plain-text list separated by thin dots, in place of pill badges. */
+export function InlineList({ items, className = "" }: { items: string[]; className?: string }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-ink-700 bg-ink-850 px-2.5 py-1 font-mono text-[11px] text-fg-muted">
-      {children}
-    </span>
-  );
-}
-
-export function StatusBadge({ kind }: { kind: "live" | "planned" | "current" }) {
-  const styles = {
-    live: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
-    current: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
-    planned: "border-ink-600 bg-ink-800 text-fg-muted",
-  }[kind];
-  const label = { live: "Live demo", current: "Current", planned: "Planned" }[kind];
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] tracking-wide uppercase ${styles}`}
-    >
-      <span
-        aria-hidden
-        className={`size-1.5 rounded-full ${kind === "planned" ? "border border-fg-subtle" : "bg-emerald-400"}`}
-      />
-      {label}
-    </span>
+    <ul className={`flex flex-wrap gap-x-2.5 gap-y-1 text-[14px] text-ink-3 ${className}`}>
+      {items.map((s, i) => (
+        <li key={s} className="flex items-center gap-2.5">
+          {i > 0 && <span aria-hidden className="size-[3px] rounded-full bg-rule-strong" />}
+          {s}
+        </li>
+      ))}
+    </ul>
   );
 }
 
 const btnBase =
-  "inline-flex items-center justify-center gap-2 rounded-full px-4.5 py-2.5 text-sm font-medium transition-colors duration-200";
+  "group/btn inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[14.5px] font-medium transition-colors duration-200";
+const btnVariants = {
+  primary: "bg-ink text-paper hover:bg-[#33302a]",
+  secondary: "border border-rule-strong text-ink hover:border-ink hover:bg-paper-2",
+  night: "border border-night-rule text-night-fg hover:border-night-muted hover:bg-night-2",
+};
 
+/** Anchor styled as a button. Internal paths render a router Link. */
 export function ButtonLink({
   href,
   children,
   variant = "secondary",
   external,
-  download,
   className = "",
 }: {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary";
+  variant?: keyof typeof btnVariants;
   external?: boolean;
-  download?: boolean;
   className?: string;
 }) {
-  const v =
-    variant === "primary"
-      ? "bg-accent text-ink-950 hover:bg-[#f7c97f]"
-      : "border border-ink-700 bg-ink-900/60 text-fg hover:border-ink-600 hover:bg-ink-800";
+  const cls = `${btnBase} ${btnVariants[variant]} ${className}`;
+  if (href.startsWith("/") && !href.startsWith("/#") && !external) {
+    return (
+      <Link to={href} className={cls}>
+        {children}
+      </Link>
+    );
+  }
   return (
-    <a
-      href={href}
-      className={`${btnBase} ${v} ${className}`}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      {...(download ? { download: "" } : {})}
-    >
+    <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
       {children}
       {external && <span className="sr-only"> (opens in a new tab)</span>}
     </a>
   );
 }
 
-/** Fades content in once it scrolls into view. Content is visible without JS. */
+/** Underlined link with a trailing arrow that nudges on hover. */
+export function ArrowLink({
+  href,
+  children,
+  external,
+  className = "",
+}: {
+  href: string;
+  children: ReactNode;
+  external?: boolean;
+  className?: string;
+}) {
+  const inner = (
+    <>
+      <span className="link">{children}</span>
+      {external ? (
+        <Icon.External width={13} height={13} className="shrink-0 transition-transform duration-200 group-hover/a:-translate-y-px group-hover/a:translate-x-px" />
+      ) : (
+        <Icon.Arrow width={14} height={14} className="shrink-0 transition-transform duration-200 group-hover/a:translate-x-0.5" />
+      )}
+    </>
+  );
+  const cls = `group/a inline-flex items-center gap-1.5 ${className}`;
+  if (!external && href.startsWith("/") && !href.startsWith("/#")) {
+    return (
+      <Link to={href} className={cls}>
+        {inner}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+      {inner}
+      {external && <span className="sr-only"> (opens in a new tab)</span>}
+    </a>
+  );
+}
+
+/** Verdict label that mirrors the AgentTrace UI: text plus a symbol, never color alone. */
+export function Verdict({ kind }: { kind: "PASS" | "INCONCLUSIVE" | "ERRORED" }) {
+  const styles = {
+    PASS: "border-pass/50 text-pass",
+    INCONCLUSIVE: "border-warn/50 text-warn",
+    ERRORED: "border-warn/50 text-warn",
+  }[kind];
+  const mark = kind === "PASS" ? "✓" : "◐";
+  return (
+    <span className={`inline-flex items-center gap-1.5 border px-1.5 py-px font-mono text-[11px] font-medium tracking-wide ${styles}`}>
+      <span aria-hidden>{mark}</span>
+      {kind}
+    </span>
+  );
+}
+
+/** Fades content in once it scrolls into view. Disabled by reduced-motion CSS. */
 export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -179,7 +225,7 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
           io.disconnect();
         }
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      { rootMargin: "0px 0px -6% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();

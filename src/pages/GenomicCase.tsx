@@ -1,126 +1,131 @@
 import { genomic as p } from "../data/projects";
 import { AucChart } from "../components/AucChart";
-import { CardGrid, CaseHeader, CaseNav, CaseSection, NextProject, useTitle } from "../components/Case";
+import { CaseBody, CaseHeader, CaseSection, Ledger, NextProject, Prose, useTitle } from "../components/Case";
 import { Figure } from "../components/Figure";
-import { ButtonLink, Eyebrow, Icon, Tag } from "../components/ui";
+import { ArrowLink, ButtonLink, Icon } from "../components/ui";
 
-const ARCHITECTURES = [
+const ARCHITECTURES: [string, string][] = [
   ["4-way additive", "Four SNPs each add independently to risk."],
   ["2-way epistatic", "Two SNPs matter only in combination."],
   ["2 additive + 2-way epistatic", "A hybrid of independent and interacting effects."],
   ["4-way heterogeneous", "Different SNP subsets drive the outcome in different samples."],
 ];
 
+const TOC: [string, string][] = [
+  ["overview", "Overview"],
+  ["method", "Method"],
+  ["results", "Results"],
+  ["findings", "Findings"],
+  ["figures", "Figures"],
+  ["limitations", "Limitations"],
+];
+
+const PIPELINE = ["Genotype table", "Impute (most frequent)", "MI SelectKBest, k = 200*", "StandardScaler", "LogReg · RF · XGBoost", "5-fold CV + 30% test"];
+
 export default function GenomicCase() {
   useTitle("Genomic ML Research case study | Mantra Mehta");
   return (
     <article>
       <CaseHeader
-        eyebrow={<Eyebrow>Case study · Applied machine learning</Eyebrow>}
+        kicker="Case study · Machine learning research"
         title={p.name}
-        tagline={p.tagline}
-        meta={
-          <div className="space-y-3">
-            <p>{p.context}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {p.stack.map((s) => (
-                <Tag key={s}>{s}</Tag>
-              ))}
-            </div>
-          </div>
-        }
+        dek={`${p.tagline}.`}
+        meta={[
+          ["Context", p.context],
+          ["Built with", p.stack.join(", ")],
+          ["Data", "8 simulated SNP datasets, 4 genetic architectures"],
+        ]}
         actions={
           <>
             <ButtonLink href={p.repo} external variant="primary">
-              <Icon.Github width={15} height={15} /> View code
+              <Icon.Github width={14} height={14} /> Source
             </ButtonLink>
-            <ButtonLink href={p.report} external>
-              Final report (PDF) <Icon.External width={15} height={15} />
-            </ButtonLink>
+            <ArrowLink href={p.report} external className="text-[15px]">
+              Final report (PDF)
+            </ArrowLink>
           </>
         }
       />
 
-      <CaseNav
-        items={[
-          ["overview", "Overview"],
-          ["method", "Method"],
-          ["results", "Results"],
-          ["findings", "Findings"],
-          ["figures", "Figures"],
-          ["limitations", "Limitations"],
-        ]}
-      />
+      <CaseBody toc={TOC}>
+        <CaseSection id="overview" n={1} title="When do linear models stop being enough?">
+          <div className="grid gap-10 xl:grid-cols-[1.4fr_1fr]">
+            <Prose>
+              <p>{p.summary}</p>
+            </Prose>
+            <div>
+              <p className="text-[12px] font-medium tracking-[0.14em] text-ink-3 uppercase">Genetic architectures</p>
+              <dl className="mt-3 border-b border-rule">
+                {ARCHITECTURES.map(([name, desc]) => (
+                  <div key={name} className="border-t border-rule py-3">
+                    <dt className="font-medium">{name}</dt>
+                    <dd className="mt-0.5 text-[14.5px] text-ink-2">{desc}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </CaseSection>
 
-      <CaseSection id="overview" eyebrow="Overview" title="When do linear models stop being enough?">
-        <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
-          <p className="text-[17px] leading-relaxed text-fg-muted">{p.summary}</p>
-          <ul className="space-y-3">
-            {ARCHITECTURES.map(([name, desc]) => (
-              <li key={name} className="rounded-xl border border-ink-700 bg-ink-900 p-4">
-                <p className="font-medium text-fg">{name}</p>
-                <p className="mt-0.5 text-sm text-fg-subtle">{desc}</p>
+        <CaseSection id="method" n={2} title="One leakage-safe scikit-learn pipeline per model">
+          <figure className="mb-10">
+            <div
+              role="img"
+              aria-label="Pipeline: genotype table, most-frequent imputation, mutual information SelectKBest with k equal to 200 for 10,000-SNP sets only, StandardScaler, then Logistic Regression, Random Forest or XGBoost, evaluated with 5-fold stratified cross-validation and a held-out test split."
+              className="flex flex-wrap items-center gap-2 border border-rule bg-paper-2 p-4 text-[14px] sm:p-5"
+            >
+              {PIPELINE.map((s, i) => (
+                <span key={s} className="flex items-center gap-2">
+                  {i > 0 && <Icon.Arrow width={15} height={15} className="text-ink-3" />}
+                  <span className={`border px-3 py-2 ${i === 2 ? "border-brass bg-paper text-bronze" : "border-rule-strong bg-paper"}`}>
+                    {s}
+                  </span>
+                </span>
+              ))}
+            </div>
+            <figcaption className="mt-3 text-[13px] text-ink-3">* 10,000-SNP datasets only, fitted inside each CV fold.</figcaption>
+          </figure>
+          <Ledger termWidth="11rem" rows={p.method.map(([k, v]) => [k, v])} />
+        </CaseSection>
+
+        <CaseSection id="results" n={3} title="Additive signal is easy. Interactions in high dimensions are not.">
+          <AucChart />
+        </CaseSection>
+
+        <CaseSection id="findings" n={4} title="What the numbers say">
+          <ol className="max-w-[44rem] space-y-7">
+            {p.findings.map((f, i) => (
+              <li key={f.title} className="grid grid-cols-[2rem_1fr]">
+                <span className="tnum pt-1 text-[13px] text-bronze">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <p className="font-display text-[22px] leading-snug">{f.title}</p>
+                  <p className="mt-1.5 text-[16px] leading-relaxed text-ink-2">{f.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </CaseSection>
+
+        <CaseSection id="figures" n={5} title="Generated by the pipeline">
+          <div className="grid gap-8 sm:grid-cols-2">
+            {p.figures.map((f, i) => (
+              <Figure key={f.src} shot={f} light label={`Fig. ${i + 1}`} />
+            ))}
+          </div>
+        </CaseSection>
+
+        <CaseSection id="limitations" n={6} title="Reading these results honestly">
+          <ul className="max-w-[44rem] border-b border-rule">
+            {p.limitations.map((l) => (
+              <li key={l} className="border-t border-rule py-4 text-[16px] leading-relaxed text-ink-2">
+                {l}
               </li>
             ))}
           </ul>
-        </div>
-      </CaseSection>
+        </CaseSection>
+      </CaseBody>
 
-      <CaseSection id="method" eyebrow="Method" title="A single leakage-safe sklearn pipeline per model">
-        <div
-          role="img"
-          aria-label="Pipeline: genotype table, most-frequent imputation, mutual information SelectKBest with k equal to 200 for 10,000-SNP sets only, StandardScaler, then Logistic Regression, Random Forest, or XGBoost, evaluated with 5-fold stratified cross-validation and a held-out test split."
-          className="mb-8 flex flex-wrap items-center gap-2 rounded-2xl border border-ink-700 bg-ink-900 p-5 text-sm"
-        >
-          {["Genotype table", "Impute (most frequent)", "MI SelectKBest k=200*", "StandardScaler", "LogReg · RF · XGBoost", "5-fold CV + 30% test"].map(
-            (s, i) => (
-              <span key={s} className="flex items-center gap-2">
-                {i > 0 && <Icon.Arrow width={16} height={16} className="text-fg-subtle" aria-hidden />}
-                <span className={`rounded-lg border px-3 py-2 ${i === 2 ? "border-accent/40 bg-accent-soft" : "border-ink-700 bg-ink-850"}`}>
-                  {s}
-                </span>
-              </span>
-            ),
-          )}
-          <span className="mt-1 w-full text-xs text-fg-subtle">* 10,000-SNP datasets only. Fit inside each CV fold.</span>
-        </div>
-        <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-          {p.method.map(([k, v]) => (
-            <div key={k} className="border-l-2 border-ink-700 pl-4">
-              <dt className="font-medium text-fg">{k}</dt>
-              <dd className="mt-1.5 text-[14.5px] leading-relaxed text-fg-muted">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </CaseSection>
-
-      <CaseSection id="results" eyebrow="Results" title="Additive signal is easy. Interactions in high dimensions are not.">
-        <AucChart />
-      </CaseSection>
-
-      <CaseSection id="findings" eyebrow="Findings" title="What the numbers say">
-        <CardGrid items={p.findings} />
-      </CaseSection>
-
-      <CaseSection id="figures" eyebrow="Figures" title="Generated by the pipeline">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {p.figures.map((f) => (
-            <Figure key={f.src} shot={f} light />
-          ))}
-        </div>
-      </CaseSection>
-
-      <CaseSection id="limitations" eyebrow="Scope & limitations" title="Reading these results honestly">
-        <ul className="grid gap-3 sm:grid-cols-3">
-          {p.limitations.map((l) => (
-            <li key={l} className="rounded-xl border border-ink-800 bg-ink-900/60 p-5 text-[15px] leading-relaxed text-fg-muted">
-              {l}
-            </li>
-          ))}
-        </ul>
-      </CaseSection>
-
-      <NextProject to="/projects/staysphere" label="Previous case study" title="StaySphere" />
+      <NextProject to="/projects/agenttrace-ai" label="Back to the flagship" title="AgentTrace AI" />
     </article>
   );
 }
