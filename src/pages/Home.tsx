@@ -346,7 +346,7 @@ function OtherWork() {
 function Work() {
   return (
     <section id="work" aria-labelledby="work-title">
-      <Container className="pt-8 pb-20 sm:pt-12 sm:pb-28">
+      <Container className="pt-8 pb-8 sm:pt-12 sm:pb-12">
         <SectionHeading
           id="work-title"
           kicker="Selected work"
@@ -372,7 +372,7 @@ function Work() {
 function ExperienceSection() {
   return (
     <section id="experience" aria-labelledby="exp-title">
-      <Container className="py-20 sm:py-28">
+      <Container className="pt-12 pb-20 sm:pt-16 sm:pb-28">
         <SectionHeading
           id="exp-title"
           kicker="Experience"

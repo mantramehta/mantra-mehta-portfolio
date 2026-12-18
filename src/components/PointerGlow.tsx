@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const SIZE = 560; // px diameter of the glow
+const SIZE = 620; // px diameter of the glow
 const EASE = 0.14; // fraction of the remaining distance covered per frame
 
 /**
@@ -94,7 +94,7 @@ export function PointerGlow() {
         style={{
           width: SIZE,
           height: SIZE,
-          background: "radial-gradient(closest-side, rgb(169 135 79 / 0.13), rgb(169 135 79 / 0.05) 55%, transparent)",
+          background: "radial-gradient(closest-side, rgb(176 134 66 / 0.30), rgb(176 134 66 / 0.12) 50%, transparent)",
         }}
       />
     </div>
