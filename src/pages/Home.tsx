@@ -369,6 +369,23 @@ function Work() {
   );
 }
 
+/** Renders **marked** text with subtle emphasis; everything else stays regular weight. */
+function Emphasis({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("**").map((part, i) =>
+        i % 2 ? (
+          <strong key={i} className="font-medium text-ink">
+            {part}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 function ExperienceSection() {
   return (
     <section id="experience" aria-labelledby="exp-title">
@@ -398,7 +415,9 @@ function ExperienceSection() {
                       <span aria-hidden className="text-rule-strong">
                         –
                       </span>
-                      <span>{b}</span>
+                      <span>
+                        <Emphasis text={b} />
+                      </span>
                     </li>
                   ))}
                 </ul>

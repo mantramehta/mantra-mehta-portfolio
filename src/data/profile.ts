@@ -44,13 +44,15 @@ export const experience: Experience[] = [
     period: "Mar 2026 – Present",
     location: "Remote, USA",
     current: true,
+    // **double asterisks** mark subtle emphasis in the experience list.
     bullets: [
-      "Integrated Azure OpenAI document summarization with the application’s APIs and React UI, including asynchronous processing states and 2-second status polling.",
-      "Delivered a full-stack Link Item feature across PostgreSQL, Sequelize, REST APIs and React, so validated web links are organized and previewed alongside uploaded files.",
-      "Implement server-side subscription limits for workspace creation and template adoption, combining ownership checks, standardized API errors and client-side entitlement controls.",
-      "Integrate public-template APIs with shared workspace views, and build isolated React/Redux temporary workspace state that keeps in-session edits without changing persisted user data.",
+      "Integrated an AI-powered **asynchronous document summarization workflow** using Azure OpenAI, REST APIs and React, with persistent processing states and **2-second status polling** to keep the interface responsive.",
+      "Shipped an end-to-end **Link Item feature** across PostgreSQL, Sequelize, REST APIs and React, extending the platform’s file-management capabilities to support external web content.",
+      "Implemented **subscription enforcement and entitlement controls** across workspace creation and template adoption, supporting SaaS monetization and access control.",
+      "Integrated reusable public-template workflows while preserving nested folder hierarchies, file metadata and document previews.",
+      "Engineered isolated **Redux state management** to support temporary workspace modifications without compromising persisted user data.",
     ],
-    stack: ["Node.js", "Express", "PostgreSQL", "Sequelize", "React", "Redux", "Azure OpenAI"],
+    stack: ["React", "TypeScript", "Node.js", "Express.js", "PostgreSQL", "Sequelize", "Redux", "REST APIs", "Azure OpenAI", "Git"],
   },
   {
     company: "Freshworks",
@@ -58,12 +60,12 @@ export const experience: Experience[] = [
     period: "Aug 2020 – Dec 2022",
     location: "India",
     bullets: [
-      "Built Python and FastAPI backend services with REST APIs, PostgreSQL and Redis, including API contract definitions and request handling.",
-      "Built Elasticsearch-based search and Python data-processing workflows for document discovery and recommendation APIs.",
-      "Deployed Dockerized backend services on AWS EC2, S3 and RDS.",
-      "Wrote automated tests, worked with CI/CD pipelines, and debugged production issues.",
+      "Engineered **Python/FastAPI REST services** with PostgreSQL and Redis, improving backend request handling and contributing to an **18% reduction in search response time**.",
+      "Developed **Elasticsearch-based search services** and data-processing workflows supporting document discovery and personalized recommendations across two production recommendation paths.",
+      "Supported Dockerized backend deployments on AWS (EC2, S3, RDS), maintaining consistent and reliable deployment environments.",
+      "Collaborated with engineering teams on automated testing, CI/CD, production troubleshooting and release validation across **three release stages**.",
     ],
-    stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "Elasticsearch", "Docker", "AWS"],
+    stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "Elasticsearch", "SQL", "Docker", "AWS", "REST APIs", "Git", "CI/CD"],
   },
 ];
 
