@@ -21,3 +21,6 @@ assets-src
 /Mantra_Mehta_Resume.pdf
 *[Rr]esume*.pdf
 *[Cc][Vv]*.pdf
+
+# the public, phone-free resume linked from the site
+!public/Mantra_Mehta_Resume.pdf

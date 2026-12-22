@@ -35,6 +35,9 @@ function Hero() {
                 <ArrowLink href={profile.linkedin} external>
                   LinkedIn
                 </ArrowLink>
+                <ArrowLink href="/Mantra_Mehta_Resume.pdf" external>
+                  Resume
+                </ArrowLink>
                 <ArrowLink href="/#contact">Contact</ArrowLink>
               </div>
             </div>

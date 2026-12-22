@@ -154,6 +154,11 @@ function Footer() {
                 LinkedIn<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
+            <li>
+              <a href="/Mantra_Mehta_Resume.pdf" target="_blank" rel="noreferrer" className="link text-night-fg">
+                Resume<span className="sr-only"> (PDF, opens in a new tab)</span>
+              </a>
+            </li>
           </ul>
           <p className="leading-relaxed sm:col-span-2 lg:col-span-4 lg:text-right">
             Set in Newsreader and Instrument Sans. Built with React, TypeScript and Tailwind CSS.
